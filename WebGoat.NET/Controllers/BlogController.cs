@@ -21,7 +21,7 @@ namespace WebGoatCore.Controllers
         public IActionResult Index()
         {
             return View(_blogEntryRepository.GetTopBlogEntries());
-        }
+        } 
 
         [HttpGet("{entryId}")]
         public IActionResult Reply(int entryId)
