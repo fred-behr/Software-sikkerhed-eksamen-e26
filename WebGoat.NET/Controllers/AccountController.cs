@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using WebGoatCore.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using WebGoatCore.Models;
+using WebGoatCore.Security;
+using System;
 
 namespace WebGoatCore.Controllers
 {
@@ -14,6 +16,7 @@ namespace WebGoatCore.Controllers
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly CustomerRepository _customerRepository;
+        private readonly CommonPasswordChecker _commonPasswordChecker = new CommonPasswordChecker();
 
         public AccountController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, CustomerRepository customerRepository)
         {
@@ -85,18 +88,31 @@ namespace WebGoatCore.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
+                return View(model);
+
+            try
             {
+                Password password = new Password(model.Password, _commonPasswordChecker);
+
                 var user = new IdentityUser(model.Username)
                 {
                     Email = model.Email
                 };
 
-                var result = await _userManager.CreateAsync(user, model.Password);
+                var result = await _userManager.CreateAsync(user, password.GetPassword());
+
                 if (result.Succeeded)
                 {
-                    _customerRepository.CreateCustomer(model.CompanyName, model.Username, model.Address, model.City, model.Region, model.PostalCode, model.Country);
-
+                    _customerRepository.CreateCustomer(
+                        model.CompanyName,
+                        model.Username,
+                        model.Address,
+                        model.City,
+                        model.Region,
+                        model.PostalCode,
+                        model.Country
+                    );
                     await _signInManager.SignInAsync(user, isPersistent: false);
                     return RedirectToAction("Index", "Home");
                 }
@@ -105,6 +121,10 @@ namespace WebGoatCore.Controllers
                 {
                     ModelState.AddModelError(string.Empty, error.Description);
                 }
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError(nameof(model.Password), ex.Message);
             }
 
             return View(model);
@@ -178,18 +198,35 @@ namespace WebGoatCore.Controllers
         [HttpPost]
         public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
+                return View(model);
+
+            try
             {
-                var result = await _userManager.ChangePasswordAsync(await _userManager.GetUserAsync(User), model.OldPassword, model.NewPassword);
-                if (result.Succeeded)
-                {
-                    return View("ChangePasswordSuccess");
-                }
+                Password password = new Password(model.NewPassword, _commonPasswordChecker);
+
+                var user = await _userManager.GetUserAsync(User);
+                if (user == null) return Challenge();
+
+                var result = await _userManager.ChangePasswordAsync(
+                    user,
+                    model.OldPassword,
+                    password.GetPassword()
+                );
+
+                if (result.Succeeded) return View("ChangePasswordSuccess");
 
                 foreach (var error in result.Errors)
                 {
                     ModelState.AddModelError(string.Empty, error.Description);
                 }
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError(
+                    nameof(model.NewPassword),
+                    ex.Message
+                );
             }
 
             return View(model);
