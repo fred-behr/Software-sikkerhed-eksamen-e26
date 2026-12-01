@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using WebGoatCore.Models;
 using WebGoatCore.Security;
 using System;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace WebGoatCore.Controllers
 {
@@ -37,6 +38,7 @@ namespace WebGoatCore.Controllers
 
         [HttpPost]
         [AllowAnonymous]
+        [EnableRateLimiting("LoginLimit")]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
             if (!ModelState.IsValid)
@@ -44,7 +46,12 @@ namespace WebGoatCore.Controllers
                 return View(model);
             }
 
-            var result = await _signInManager.PasswordSignInAsync(model.Username, model.Password, model.RememberMe, lockoutOnFailure: true);
+            var result = await _signInManager.PasswordSignInAsync(
+                model.Username, 
+                model.Password, 
+                model.RememberMe, 
+                lockoutOnFailure: true
+            );
 
             if (result.Succeeded)
             {
@@ -86,6 +93,7 @@ namespace WebGoatCore.Controllers
 
         [HttpPost]
         [AllowAnonymous]
+        [EnableRateLimiting("RegisterLimit")]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)
@@ -196,6 +204,7 @@ namespace WebGoatCore.Controllers
         public IActionResult ChangePassword() => View(new ChangePasswordViewModel());
 
         [HttpPost]
+        [EnableRateLimiting("ChangePasswordLimit")]
         public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
         {
             if (!ModelState.IsValid)

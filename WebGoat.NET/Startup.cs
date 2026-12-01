@@ -14,6 +14,7 @@ using System.Reflection;
 using Microsoft.Extensions.FileProviders;
 using WebGoatCore.Controllers;
 using WebGoatCore.Exceptions;
+using WebGoatCore.Security;
 
 namespace WebGoatCore
 {
@@ -78,13 +79,13 @@ namespace WebGoatCore
                 options.Password.RequireLowercase = false;
                 options.Password.RequireNonAlphanumeric = false;
                 options.Password.RequireUppercase = false;
-                options.Password.RequiredLength = 2;
+                options.Password.RequiredLength = 12;
                 options.Password.RequiredUniqueChars = 0;
 
                 // Lockout settings.
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
                 options.Lockout.MaxFailedAccessAttempts = 5;
-                options.Lockout.AllowedForNewUsers = false;
+                options.Lockout.AllowedForNewUsers = true;
 
                 // User settings.
                 options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
@@ -122,6 +123,7 @@ namespace WebGoatCore
             services.AddScoped<SupplierRepository>();
             services.AddScoped<OrderRepository>();
             services.AddScoped<CategoryRepository>();
+            services.AddSecurityRateLimiting();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -136,6 +138,9 @@ namespace WebGoatCore
             app.UseRouting();
 
             app.UseAuthentication();
+
+            app.UseRateLimiter();
+
             app.UseAuthorization();
 
             app.UseSession();

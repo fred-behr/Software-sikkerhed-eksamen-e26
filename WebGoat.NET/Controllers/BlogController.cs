@@ -3,6 +3,7 @@ using WebGoatCore.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace WebGoatCore.Controllers
 {
@@ -30,6 +31,7 @@ namespace WebGoatCore.Controllers
         }
 
         [HttpPost("{entryId}")]
+        [EnableRateLimiting("CommentLimit")]
         public IActionResult Reply(int entryId, string contents)
         {
             var userName = User?.Identity?.Name ?? "Anonymous";
