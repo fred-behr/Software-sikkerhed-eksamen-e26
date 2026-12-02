@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Identity;
 
 namespace WebGoatCore.Controllers
 {
@@ -12,11 +13,18 @@ namespace WebGoatCore.Controllers
     {
         private readonly BlogEntryRepository _blogEntryRepository;
         private readonly BlogResponseRepository _blogResponseRepository;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public BlogController(BlogEntryRepository blogEntryRepository, BlogResponseRepository blogResponseRepository, NorthwindContext context)
+
+        public BlogController(
+            BlogEntryRepository blogEntryRepository, 
+            BlogResponseRepository blogResponseRepository, 
+            UserManager<IdentityUser> userManager,
+            NorthwindContext context)
         {
             _blogEntryRepository = blogEntryRepository;
             _blogResponseRepository = blogResponseRepository;
+            _userManager = userManager;
         }
 
         public IActionResult Index()
@@ -38,13 +46,15 @@ namespace WebGoatCore.Controllers
         {
             if (User.Identity?.IsAuthenticated != true) return Challenge();
             var userName = User.Identity.Name;
+            var userId = _userManager.GetUserId(User);
 
             try
             {
                 var blogComment = new BlogComment(
                     blogEntryId: entryId,
                     author: userName,
-                    comment: comment
+                    comment: comment,
+                    authorUserId: userId
                 );
                 _blogResponseRepository.CreateBlogResponse(blogComment);
             }

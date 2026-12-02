@@ -39,7 +39,7 @@ namespace WebGoatCore.Data
         }
 
         public DbSet<BlogEntry> BlogEntries { get; set; }
-        public DbSet<BlogComment> BlogResponses { get; set; }
+        public DbSet<BlogComment> BlogComments { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Order> Orders { get; set; }
@@ -55,7 +55,7 @@ namespace WebGoatCore.Data
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<BlogComment>(entity =>
             {
-                entity.ToTable("BlogResponses");
+                entity.ToTable("BlogComments");
 
                 entity.HasKey(x => x.Id);
 
@@ -69,11 +69,19 @@ namespace WebGoatCore.Data
                     .UsePropertyAccessMode(PropertyAccessMode.Field);
 
                 entity.Property(x => x.DateCreated)
-                    .HasField("_DateCreated")
+                    .HasField("_CreationDate")
                     .UsePropertyAccessMode(PropertyAccessMode.Field);
 
                 entity.Property(x => x.Author)
                     .HasField("_Author")
+                    .UsePropertyAccessMode(PropertyAccessMode.Field);
+                
+                entity.Property(x => x.AuthorUserId)
+                    .HasField("_AuthorUserId")
+                    .HasConversion(
+                        authorUserId => authorUserId.GetId(),
+                        id => new AuthorUserId(id))
+                    .IsRequired()
                     .UsePropertyAccessMode(PropertyAccessMode.Field);
 
                 entity.Property(x => x.Comment)

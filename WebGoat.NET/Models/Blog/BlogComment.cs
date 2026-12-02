@@ -6,14 +6,15 @@ namespace WebGoatCore.Models
     {
         private int _Id;
         private int _BlogEntryId;
-        private DateTime _DateCreated;
+        private AuthorUserId _AuthorUserId = null!;
+        private DateTime _CreationDate;
         private string _Author = null!;
         private Comment _Comment = null!;
 
-        // Read-only properties
         public int Id => _Id;
         public int BlogEntryId => _BlogEntryId;
-        public DateTime DateCreated => _DateCreated;
+        public AuthorUserId AuthorUserId => _AuthorUserId;
+        public DateTime DateCreated => _CreationDate;
         public string Author => _Author;
         public Comment Comment => _Comment;
 
@@ -21,24 +22,36 @@ namespace WebGoatCore.Models
         protected BlogComment() { }
 
         // Used by the application
-        public BlogComment(int blogEntryId, string author, string comment)
+        public BlogComment(
+            int blogEntryId,
+            string? authorUserId,
+            string? author,
+            string? comment)
         {
             if (blogEntryId <= 0)
-                throw new ArgumentException("Invalid blog entry ID.");
+                throw new ArgumentException(
+                    "Invalid blog entry ID.", nameof(blogEntryId));
+
+            if (string.IsNullOrWhiteSpace(authorUserId))
+                throw new ArgumentException(
+                    "Author user ID is required.", nameof(authorUserId));
 
             if (string.IsNullOrWhiteSpace(author))
-                throw new ArgumentException("Author is required.");
+                throw new ArgumentException(
+                    "Author is required.", nameof(author));
 
             ArgumentNullException.ThrowIfNull(comment);
 
             _BlogEntryId = blogEntryId;
+            _AuthorUserId = new AuthorUserId(authorUserId);
             _Author = author;
             _Comment = new Comment(comment);
-            _DateCreated = DateTime.UtcNow;
+            _CreationDate = DateTime.UtcNow;
         }
 
         public string GetComment() => _Comment.GetComment();
         public string GetAuthor() => _Author;
-        public DateTime GetDateCreated() => _DateCreated;
+        public string GetAuthorUserId() => _AuthorUserId.GetId();
+        public DateTime GetDateCreated() => _CreationDate;
     }
 }

@@ -13,7 +13,7 @@ namespace WebGoatCore.Models
 
         public string GetComment() => _comment;
 
-        public Comment(string comment)
+        public Comment(string? comment)
         {
             comment = comment.Trim();
             _validateSize(comment);
