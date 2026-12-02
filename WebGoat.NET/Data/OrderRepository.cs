@@ -24,6 +24,14 @@ namespace WebGoatCore.Data
             return _context.Orders.Single(o => o.OrderId == orderId);
         }
 
+        public Order? GetOrderByIdAndCustomerId(int orderId, string customerId)
+        {
+            return _context.Orders
+                .FirstOrDefault(o =>
+                    o.OrderId == orderId &&
+                    o.CustomerId == customerId);
+        }
+
         public int CreateOrder(Order order)
         {
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");

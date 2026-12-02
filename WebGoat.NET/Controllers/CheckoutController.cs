@@ -10,9 +10,11 @@ using System.Linq;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Configuration;
 using WebGoatCore.Exceptions;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WebGoatCore.Controllers
 {
+    [Authorize]
     public class CheckoutController : Controller
     {
         private readonly UserManager<IdentityUser> _userManager;
@@ -158,29 +160,34 @@ namespace WebGoatCore.Controllers
             return RedirectToAction("Receipt");
         }
 
+        [HttpGet]
         public IActionResult Receipt(int? id)
         {
-            var orderId = HttpContext.Session.GetInt32("OrderId");
-            if (id != null)
-            {
-                orderId = id;
-            }
+            var orderId = id ?? HttpContext.Session.GetInt32("OrderId");
 
             if (orderId == null)
             {
-                ModelState.AddModelError(string.Empty, "No order specified. Please try again.");
+                ModelState.AddModelError(
+                    string.Empty,
+                    "No order specified. Please try again.");
+
                 return View();
             }
 
-            Order order;
-            try
+            var customer = GetCustomerOrAddError();
+
+            if (customer == null)
             {
-                order = _orderRepository.GetOrderById(orderId.Value);
+                return Forbid();
             }
-            catch (InvalidOperationException)
+
+            var order = _orderRepository.GetOrderByIdAndCustomerId(
+                orderId.Value,
+                customer.CustomerId);
+
+            if (order == null)
             {
-                ModelState.AddModelError(string.Empty, string.Format("Order {0} was not found.", orderId));
-                return View();
+                return NotFound();
             }
 
             return View(order);

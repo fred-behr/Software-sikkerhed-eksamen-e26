@@ -242,6 +242,7 @@ namespace WebGoatCore.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult AddUserTemp()
         {
             var model = new AddUserTempViewModel
@@ -252,6 +253,7 @@ namespace WebGoatCore.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> AddUserTemp(AddUserTempViewModel model)
         {
             if(!model.IsIssuerAdmin)
