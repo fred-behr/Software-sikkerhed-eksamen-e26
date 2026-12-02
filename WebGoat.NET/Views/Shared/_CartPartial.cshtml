@@ -14,9 +14,9 @@
             <tr>
                 <td>@order.ProductId</td>
                 <td>@order.Product.ProductName</td>
-                <td>@order.DecimalUnitPrice.ToString("F")</td>
+                <td>@order.DecimalUnitPrice.ToString("F2")</td>
                 <td>@order.Quantity</td>
-                <td>@order.ExtendedPrice.ToString("F")</td>
+                <td>@order.ExtendedPrice.ToString("F2")</td>
                 <td>
                     <a asp-controller="Cart" asp-action="RemoveOrder" asp-route-productId=@order.ProductId>remove</a>
                 </td>
@@ -31,7 +31,7 @@
             <td>Subtotal:</td>
             <td></td>
             <td></td>
-            <td style="border-top: 5px">@Model.SubTotal.ToString("F")</td>
+            <td style="border-top: 5px">@Model.SubTotal.ToString("F2")</td>
         </tr>
     </tbody>
 </table>

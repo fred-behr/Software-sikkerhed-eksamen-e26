@@ -23,7 +23,7 @@
                             <a asp-action="Receipt" asp-route-id=@order.OrderId>@order.OrderId</a>
                         </td>
                         <td>@order.OrderDate.ToString("yyyy-MM-dd")</td>
-                        <td>@order.Total.ToString("F")</td>
+                        <td>@order.Total.ToString("F2")</td>
                         @if (order.Shipment != null)
                         {
                             <td>

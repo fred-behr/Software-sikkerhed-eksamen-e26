@@ -26,9 +26,9 @@
                                 <a asp-controller="Product" asp-action="Details" asp-route-productId=@orderDetails.ProductId>@orderDetails.ProductId</a>
                             </td>
                             <td>@orderDetails.Product.ProductName</td>
-                            <td>@orderDetails.DecimalUnitPrice.ToString("F")</td>
+                            <td>@orderDetails.DecimalUnitPrice.ToString("F2")</td>
                             <td>@orderDetails.Quantity</td>
-                            <td>@orderDetails.ExtendedPrice.ToString("F")</td>
+                            <td>@orderDetails.ExtendedPrice.ToString("F2")</td>
                         </tr>
                     }
                     @if (Model.OrderDetails.Any())
@@ -40,21 +40,21 @@
                         <td>Subtotal:</td>
                         <td></td>
                         <td></td>
-                        <td>@Model.SubTotal.ToString("F")</td>
+                        <td>@Model.SubTotal.ToString("F2")</td>
                     </tr>
                     <tr>
                         <td></td>
                         <td>Freight:</td>
                         <td></td>
                         <td></td>
-                        <td>@Model.Freight.ToString("F")</td>
+                        <td>@Model.Freight.ToString("F2")</td>
                     </tr>
                     <tr>
                         <td></td>
                         <td>Total:</td>
                         <td></td>
                         <td></td>
-                        <td>@Model.Total.ToString("F")</td>
+                        <td>@Model.Total.ToString("F2")</td>
                     </tr>
                 </tbody>
             </table>
