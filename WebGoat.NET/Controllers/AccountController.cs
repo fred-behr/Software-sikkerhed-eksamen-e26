@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.RateLimiting;
 namespace WebGoatCore.Controllers
 {
     [Authorize]
-    [ValidateAntiForgeryToken]
+    [AutoValidateAntiforgeryToken]
     public class AccountController : Controller
     {
         private readonly UserManager<IdentityUser> _userManager;
@@ -56,14 +56,13 @@ namespace WebGoatCore.Controllers
 
             if (result.Succeeded)
             {
-                if (model.ReturnUrl != null)
+                if (!string.IsNullOrEmpty(model.ReturnUrl) &&
+                    Url.IsLocalUrl(model.ReturnUrl))
                 {
-                    return Redirect(model.ReturnUrl);
+                    return LocalRedirect(model.ReturnUrl);
                 }
-                else
-                {
-                    return RedirectToAction("Index", "Home");
-                }
+
+                return RedirectToAction("Index", "Home");
             }
 
             if (result.IsLockedOut)

@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Identity;
 namespace WebGoatCore.Controllers
 {
     [Route("[controller]/[action]")]
-    [ValidateAntiForgeryToken]
+    [AutoValidateAntiforgeryToken]
     public class BlogController : Controller
     {
         private readonly BlogEntryRepository _blogEntryRepository;
