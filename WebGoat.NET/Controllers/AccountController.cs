@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.RateLimiting;
 namespace WebGoatCore.Controllers
 {
     [Authorize]
+    [ValidateAntiForgeryToken]
     public class AccountController : Controller
     {
         private readonly UserManager<IdentityUser> _userManager;

@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace WebGoatCore.Controllers
 {
     [Authorize]
+    [ValidateAntiForgeryToken]
     public class CheckoutController : Controller
     {
         private readonly UserManager<IdentityUser> _userManager;

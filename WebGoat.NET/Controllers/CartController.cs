@@ -6,6 +6,7 @@ using System;
 namespace WebGoatCore.Controllers
 {
     [Route("[controller]/[action]")]
+    [ValidateAntiForgeryToken]
     public class CartController : Controller
     {
         private readonly ProductRepository _productRepository;

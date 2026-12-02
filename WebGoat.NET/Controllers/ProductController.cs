@@ -10,6 +10,7 @@ using WebGoatCore.ViewModels;
 namespace WebGoatCore.Controllers
 {
     [Route("[controller]/[action]")]
+    
     public class ProductController : Controller
     {
         private readonly ProductRepository _productRepository;
