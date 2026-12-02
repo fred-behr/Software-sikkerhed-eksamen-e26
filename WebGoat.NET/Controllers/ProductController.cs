@@ -10,6 +10,7 @@ using WebGoatCore.ViewModels;
 namespace WebGoatCore.Controllers
 {
     [Route("[controller]/[action]")]
+    [ValidateAntiForgeryToken]
     
     public class ProductController : Controller
     {

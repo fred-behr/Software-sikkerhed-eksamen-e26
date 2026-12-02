@@ -140,7 +140,7 @@ namespace WebGoatCore
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
            
-            app.UseDeveloperExceptionPage();
+            // SNYK-IDENTIFIED ISSUE: app.UseDeveloperExceptionPage();
             
             app.UseStatusCodePagesWithRedirects($"/{StatusCodeController.NAME}?code={{0}}");
 
