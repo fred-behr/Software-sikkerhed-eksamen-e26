@@ -129,7 +129,7 @@ namespace WebGoatCore
             services.AddScoped<CustomerRepository>();
             services.AddScoped<ProductRepository>();
             services.AddScoped<BlogEntryRepository>();
-            services.AddScoped<BlogResponseRepository>();
+            services.AddScoped<BlogCommentRepository>();
             services.AddScoped<ShipperRepository>();
             services.AddScoped<SupplierRepository>();
             services.AddScoped<OrderRepository>();

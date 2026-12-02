@@ -1,25 +1,42 @@
-﻿using System;
+﻿
+using System;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using WebGoatCore.Models;
 
 namespace WebGoatCore.Data
 {
-    public class BlogResponseRepository
+    public class BlogCommentRepository
     {
         private readonly NorthwindContext _context;
+        private readonly ILogger<BlogCommentRepository> _logger;
 
-        public BlogResponseRepository(NorthwindContext context)
+        public BlogCommentRepository(
+            NorthwindContext context,
+            ILogger<BlogCommentRepository> logger)
         {
             _context = context;
-            Console.WriteLine(
-        $"EF Core database: {_context.Database.GetDbConnection().DataSource}");
+            _logger = logger;
         }
 
-        public void CreateBlogResponse(BlogComment comment)
+        public async Task CreateBlogCommentAsync(
+            BlogComment comment,
+            CancellationToken cancellationToken = default)
         {
-            //TODO: should put this in a try/catch
-            _context.BlogComments.Add(comment);
-            _context.SaveChanges();
+            ArgumentNullException.ThrowIfNull(comment);
+
+            try
+            {
+                _context.BlogComments.Add(comment);
+                await _context.SaveChangesAsync(cancellationToken);
+            }
+            catch (DbUpdateException ex)
+            {
+                _logger.LogError(ex, "Database error while saving a blog comment.");
+                throw;
+            }
         }
     }
 }

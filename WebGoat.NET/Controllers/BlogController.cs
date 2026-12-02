@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using System;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Identity;
+using System.Threading.Tasks;
 
 namespace WebGoatCore.Controllers
 {
@@ -13,18 +14,18 @@ namespace WebGoatCore.Controllers
     public class BlogController : Controller
     {
         private readonly BlogEntryRepository _blogEntryRepository;
-        private readonly BlogResponseRepository _blogResponseRepository;
+        private readonly BlogCommentRepository _blogCommentRepository;
         private readonly UserManager<IdentityUser> _userManager;
 
 
         public BlogController(
             BlogEntryRepository blogEntryRepository, 
-            BlogResponseRepository blogResponseRepository, 
+            BlogCommentRepository blogResponseRepository, 
             UserManager<IdentityUser> userManager,
             NorthwindContext context)
         {
             _blogEntryRepository = blogEntryRepository;
-            _blogResponseRepository = blogResponseRepository;
+            _blogCommentRepository = blogResponseRepository;
             _userManager = userManager;
         }
 
@@ -43,7 +44,7 @@ namespace WebGoatCore.Controllers
         [HttpPost("{entryId}")]
         [Authorize]
         [EnableRateLimiting("CommentLimit")]
-        public IActionResult Comment(int entryId, string comment)
+        public async Task<IActionResult> Comment(int entryId, string comment)
         {
             if (User.Identity?.IsAuthenticated != true) return Challenge();
             var userName = User.Identity.Name;
@@ -57,7 +58,7 @@ namespace WebGoatCore.Controllers
                     comment: comment,
                     authorUserId: userId
                 );
-                _blogResponseRepository.CreateBlogResponse(blogComment);
+                await _blogCommentRepository.CreateBlogCommentAsync(blogComment);
             }
             catch (ArgumentException ex) when (ex.ParamName == "comment")
             {
