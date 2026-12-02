@@ -15,6 +15,7 @@ using Microsoft.Extensions.FileProviders;
 using WebGoatCore.Controllers;
 using WebGoatCore.Exceptions;
 using WebGoatCore.Security;
+using Microsoft.AspNetCore.Http;
 
 namespace WebGoatCore
 {
@@ -94,19 +95,29 @@ namespace WebGoatCore
             services.ConfigureApplicationCookie(options =>
             {
                 // Cookie settings
-                options.Cookie.HttpOnly = false;
+                options.Cookie.HttpOnly = true;
                 options.ExpireTimeSpan = TimeSpan.FromMinutes(5);
 
                 options.LoginPath = "/Account/Login";
                 options.AccessDeniedPath = "/Account/AccessDenied";
                 options.SlidingExpiration = true;
+
+                options.Cookie.Name = "__Host-WebGoat.Auth";
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.Path = "/";
+                options.Cookie.SameSite = SameSiteMode.Lax;
             });
 
             services.AddDistributedMemoryCache();
 
             services.AddSession(options =>
             {
-                options.Cookie.HttpOnly = false;
+                options.Cookie.Name = "__Host-WebGoat.Session";
+                options.Cookie.HttpOnly = true;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.Path = "/";
+                options.Cookie.SameSite = SameSiteMode.Lax;
+
                 options.IdleTimeout = TimeSpan.FromHours(1);
             });
 
