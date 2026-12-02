@@ -12,6 +12,6 @@ namespace WebGoatCore.Models
         public string Contents { get; set; }
         public string Author { get; set; }
 
-        public virtual IList<BlogResponse> Responses { get; set; }
+        public virtual IList<BlogComment> Comments { get; set; }
     }
 }

@@ -25,25 +25,34 @@ namespace WebGoatCore.Controllers
         } 
 
         [HttpGet("{entryId}")]
-        public IActionResult Reply(int entryId)
+        public IActionResult Comment(int entryId)
         {
+            if (User.Identity?.IsAuthenticated != true) return Challenge();
             return View(_blogEntryRepository.GetBlogEntry(entryId));
         }
 
         [HttpPost("{entryId}")]
+        [Authorize]
         [EnableRateLimiting("CommentLimit")]
-        public IActionResult Reply(int entryId, string contents)
+        public IActionResult Comment(int entryId, string comment)
         {
-            var userName = User?.Identity?.Name ?? "Anonymous";
-            var response = new BlogResponse()
-            {
-                Author = userName,
-                Contents = contents,
-                BlogEntryId = entryId,
-                ResponseDate = DateTime.Now
-            };
-            _blogResponseRepository.CreateBlogResponse(response);
+            if (User.Identity?.IsAuthenticated != true) return Challenge();
+            var userName = User.Identity.Name;
 
+            try
+            {
+                var blogComment = new BlogComment(
+                    blogEntryId: entryId,
+                    author: userName,
+                    comment: comment
+                );
+                _blogResponseRepository.CreateBlogResponse(blogComment);
+            }
+            catch (ArgumentException ex) when (ex.ParamName == "comment")
+            {
+                TempData["CommentError"] = ex.Message;
+                return RedirectToAction("Comment", new { entryId });
+            }
             return RedirectToAction("Index");
         }
 

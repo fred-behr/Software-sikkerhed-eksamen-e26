@@ -1,0 +1,20 @@
+﻿@model BlogEntry
+
+@{
+    ViewData["Title"] = "Comment";
+}
+
+@* <partial name="_BlogEntryPartial" model="@Model" /> *@
+<h1>Write a comment</h1>
+<form method="post">
+    @if (TempData["CommentError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["CommentError"]
+        </div>
+    }
+    <textarea name="comment" rows="2" cols="20" class="BlogEntryReplyText"></textarea>
+    <br>
+    <a href="javascript:history.go(-1)" style="float: left;">Cancel</a>
+    <input type="submit" value="Submit comment" style="float: right;">
+</form>

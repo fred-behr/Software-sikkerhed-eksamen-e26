@@ -39,7 +39,7 @@ namespace WebGoatCore.Data
         }
 
         public DbSet<BlogEntry> BlogEntries { get; set; }
-        public DbSet<BlogResponse> BlogResponses { get; set; }
+        public DbSet<BlogComment> BlogResponses { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Order> Orders { get; set; }
@@ -53,6 +53,36 @@ namespace WebGoatCore.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<BlogComment>(entity =>
+            {
+                entity.ToTable("BlogResponses");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                    .HasField("_Id")
+                    .ValueGeneratedOnAdd()
+                    .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+                entity.Property(x => x.BlogEntryId)
+                    .HasField("_BlogEntryId")
+                    .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+                entity.Property(x => x.DateCreated)
+                    .HasField("_DateCreated")
+                    .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+                entity.Property(x => x.Author)
+                    .HasField("_Author")
+                    .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+                entity.Property(x => x.Comment)
+                    .HasField("_Comment")
+                    .HasConversion(
+                        comment => comment.GetComment(),
+                        contents => new Comment(contents))
+                    .UsePropertyAccessMode(PropertyAccessMode.Field);
+            });
             modelBuilder.Entity<OrderDetail>().HasKey(a => new { a.ProductId, a.OrderId });
         }
 

@@ -12,18 +12,18 @@
     {
         <div class="blogEntry">
             <partial name="_BlogEntryPartial" model="blogEntry" />
-            @if (blogEntry.Responses.Count > 0)
+            @if (blogEntry.Comments.Count > 0)
             {
-                <div class="blogResponseTitle">Responses</div>
+                <div class="blogResponseTitle">Comments</div>
             }
-            @foreach (var response in blogEntry.Responses)
+            @foreach (var blogComment in blogEntry.Comments)
             {
                 <div class="blogResponse">
-                    <div class="blogResponseContents">@Html.Raw(response.Contents)</div>
-                    <div class="blogResponseSignature">@response.Author - @response.ResponseDate</div>
+                    <div class="blogResponseContents">@Html.Raw(blogComment.GetComment())</div>
+                    <div class="blogResponseSignature">@blogComment.GetAuthor() - @blogComment.GetDateCreated()</div>
                 </div>
             }
-            <a class="button blogRespondButton" asp-action="Reply" asp-route-entryId=@blogEntry.Id>Respond</a>
+            <a class="button blogRespondButton" asp-action="Comment" asp-route-entryId=@blogEntry.Id>Write a comment</a>
         </div>
     }
 </div>

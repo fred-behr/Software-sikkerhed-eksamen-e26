@@ -11,7 +11,7 @@ namespace WebGoatCore.Data
             _context = context;
         }
 
-        public void CreateBlogResponse(BlogResponse response)
+        public void CreateBlogResponse(BlogComment response)
         {
             //TODO: should put this in a try/catch
             _context.BlogResponses.Add(response);
