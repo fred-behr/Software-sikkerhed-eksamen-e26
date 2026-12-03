@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Diagnostics;
 
 namespace WebGoatCore.Controllers
 {
-    [AllowAnonymous]
     public class HomeController : Controller
     {
         private readonly ProductRepository _productRepository;
@@ -17,6 +16,7 @@ namespace WebGoatCore.Controllers
             _productRepository = productRepository;
         }
 
+        [AllowAnonymous]
         public IActionResult Index()
         {
             return View(new HomeViewModel()
@@ -25,12 +25,14 @@ namespace WebGoatCore.Controllers
             });
         }
 
+        [AllowAnonymous]
         public IActionResult About() => View();
 
         [Authorize(Roles = "Admin")]
         public IActionResult Admin() => View();
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        [AllowAnonymous]
         public IActionResult Error()
         {
             return View(new ErrorViewModel
