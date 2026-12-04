@@ -13,13 +13,14 @@ namespace WebGoatCore.Models
 
         public Comment(string? comment)
         {
-            comment = comment.Trim();
             _validateSize(comment);
+            #pragma warning disable CS8604
             _validateLexicalContentAndSyntax(comment);
+            #pragma warning restore CS8604
             _comment = comment;
         }
 
-        private void _validateSize(string comment)
+        private void _validateSize(string? comment)
         {
             if (string.IsNullOrEmpty(comment))
                 throw new ArgumentException("Comment cannot be empty.", nameof(comment));
@@ -30,7 +31,7 @@ namespace WebGoatCore.Models
 
         private void _validateLexicalContentAndSyntax(string comment)
         {
-            const string allowedCharacters = @"^[\p{L}\p{N}\s.,!?;:()'\-"" ]+$";
+            const string allowedCharacters = @"^[\p{L}\p{N}\s.,!?;:()'\-""/ ]+$";
             if (!Regex.IsMatch(comment, allowedCharacters))
                 throw new ArgumentException("Comment contains invalid characters.", nameof(comment));
 

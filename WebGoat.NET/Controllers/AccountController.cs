@@ -96,8 +96,7 @@ namespace WebGoatCore.Controllers
         [EnableRateLimiting("RegisterLimit")]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
+            if (!ModelState.IsValid) return View(model);
 
             try
             {
