@@ -1,5 +1,5 @@
-
 using System;
+using WebGoatCore.Security;
 using WebGoatCore.ViewModels;
 using Xunit;
 
@@ -7,6 +7,8 @@ namespace WebGoat.Tests.Models
 {
     public class RegisterViewModelTests
     {
+        private readonly CommonPasswordChecker _commonPasswordChecker = new CommonPasswordChecker();
+        
         [Fact]
         public void ConsumePassword_FirstCall_ReturnsPassword()
         {
@@ -60,6 +62,19 @@ namespace WebGoat.Tests.Models
 
             Assert.Throws<InvalidOperationException>(
                 () => model.ConsumeNewPassword());
+        }
+
+        [Theory]
+        [InlineData("prettyprincess")]
+        [InlineData("together4ever")]
+        [InlineData("butterfingers")]
+        [InlineData("vivelavidaloca")]
+        [InlineData("emilystrange")]
+        [InlineData("teamomauricio")]
+        [InlineData("chocolategirl")]
+        public void Constructor_ShouldRejectCommonPasswords(string password)
+        {
+            Assert.Throws<ArgumentException>(() => _commonPasswordChecker.validate(password));
         }
     }
 }

@@ -26,7 +26,7 @@ namespace WebGoatCore.ViewModels
         [DataType(DataType.Password)]
         public string Password
         {
-            private get => _password ?? string.Empty;
+            get => _password ?? string.Empty;
             set => _password = value;
         }
 
@@ -44,7 +44,6 @@ namespace WebGoatCore.ViewModels
 
             string password = _password;
             _password = null;
-
             return password;
         }
 

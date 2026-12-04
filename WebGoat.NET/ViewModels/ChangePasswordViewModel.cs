@@ -13,7 +13,7 @@ namespace WebGoatCore.ViewModels
         [DataType(DataType.Password)]
         public string OldPassword
         {
-            private get => _oldPassword ?? string.Empty;
+            get => _oldPassword ?? string.Empty;
             set => _oldPassword = value;
         }
 
@@ -22,14 +22,15 @@ namespace WebGoatCore.ViewModels
         [DataType(DataType.Password)]
         public string NewPassword
         {
-            private get => _newPassword ?? string.Empty;
+            get => _newPassword ?? string.Empty;
             set => _newPassword = value;
         }
 
         [Display(Name = "Confirm New Password")]
         [Required(ErrorMessage = "You must confirm your new password.")]
         [DataType(DataType.Password)]
-        [Compare(nameof(NewPassword),
+        [Compare(
+            nameof(NewPassword),
             ErrorMessage = "The password and confirmation password do not match")]
         public string ConfirmedNewPassword { get; set; } = string.Empty;
 
@@ -37,11 +38,10 @@ namespace WebGoatCore.ViewModels
         {
             if (_oldPassword == null)
                 throw new InvalidOperationException(
-                    "Old password has already been consumed or was not provided.");
+                    "Old password has already been consumed.");
 
             string password = _oldPassword;
             _oldPassword = null;
-
             return password;
         }
 
@@ -49,11 +49,10 @@ namespace WebGoatCore.ViewModels
         {
             if (_newPassword == null)
                 throw new InvalidOperationException(
-                    "New password has already been consumed or was not provided.");
+                    "New password has already been consumed.");
 
             string password = _newPassword;
             _newPassword = null;
-
             return password;
         }
     }
