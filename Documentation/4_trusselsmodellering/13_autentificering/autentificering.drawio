@@ -1,0 +1,81 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="HSFCT5N-2IZztHzsm9nZ">
+    <mxGraphModel dx="2088" dy="1273" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-29" edge="1" parent="1" source="iokBBLHTd95YURn2wKfy-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.147;entryDx=0;entryDy=0;exitX=-0.014;exitY=0.139;exitDx=0;exitDy=0;exitPerimeter=0;" target="iokBBLHTd95YURn2wKfy-1">
+          <mxGeometry relative="1" x="-0.0353" as="geometry">
+            <Array as="points">
+              <mxPoint x="588.3" y="468.3" />
+              <mxPoint x="290" y="468.8" />
+            </Array>
+            <mxPoint x="583.5424868893538" y="470" as="sourcePoint" />
+            <mxPoint x="290" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iokBBLHTd95YURn2wKfy-3" connectable="0" parent="6WQDTl4ZZ-JzuxSSqsAd-29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Autentificeringsrespons" vertex="1">
+          <mxGeometry relative="1" x="0.5166" y="-3" as="geometry">
+            <mxPoint x="31" y="-6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-32" edge="1" parent="1" source="6WQDTl4ZZ-JzuxSSqsAd-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1.003;entryY=0.174;entryDx=0;entryDy=0;entryPerimeter=0;" target="iokBBLHTd95YURn2wKfy-2">
+          <mxGeometry relative="1" x="0.2763" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="470" />
+            </Array>
+            <mxPoint x="700" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-33" connectable="0" parent="6WQDTl4ZZ-JzuxSSqsAd-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Brugerdata" vertex="1">
+          <mxGeometry relative="1" x="0.4333" y="-1" as="geometry">
+            <mxPoint x="50" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-34" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="Database" vertex="1">
+          <mxGeometry height="80" width="60" x="940" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-36" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="500" as="sourcePoint" />
+            <mxPoint x="570" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-37" connectable="0" parent="6WQDTl4ZZ-JzuxSSqsAd-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Autentificere med brugernavn og kodeord" vertex="1">
+          <mxGeometry relative="1" x="-0.3662" y="-1" as="geometry">
+            <mxPoint x="21" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-38" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.006;entryY=0.616;entryDx=0;entryDy=0;entryPerimeter=0;" target="6WQDTl4ZZ-JzuxSSqsAd-34">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="650" y="500" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-39" connectable="0" parent="6WQDTl4ZZ-JzuxSSqsAd-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Request for brugerdata" vertex="1">
+          <mxGeometry relative="1" x="-0.5385" y="-3" as="geometry">
+            <mxPoint x="95" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6WQDTl4ZZ-JzuxSSqsAd-48" edge="1" parent="1" source="iokBBLHTd95YURn2wKfy-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.671;entryDx=0;entryDy=0;exitX=0.995;exitY=0.666;exitDx=0;exitDy=0;entryPerimeter=0;" target="iokBBLHTd95YURn2wKfy-2">
+          <mxGeometry relative="1" x="-0.0435" as="geometry">
+            <mxPoint x="290" y="500" as="sourcePoint" />
+            <mxPoint x="570" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iokBBLHTd95YURn2wKfy-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Browser" vertex="1">
+          <mxGeometry height="60" width="120" x="160" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="iokBBLHTd95YURn2wKfy-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="WebGoat.NET" vertex="1">
+          <mxGeometry height="60" width="120" x="530" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="iokBBLHTd95YURn2wKfy-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="90" width="160" x="510" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="iokBBLHTd95YURn2wKfy-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="100" width="100" x="920" y="440" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,31 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="ebq7JUPSZU7CgG_3QO7E">
+    <mxGraphModel dx="2139" dy="1304" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="BJG-785nGm1Cdp-m3jw_-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="121" width="100" x="559" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="BJG-785nGm1Cdp-m3jw_-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="121" width="150" x="339" y="400.5" as="geometry" />
+        </mxCell>
+        <mxCell id="BJG-785nGm1Cdp-m3jw_-3" edge="1" parent="1" source="BJG-785nGm1Cdp-m3jw_-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="BJG-785nGm1Cdp-m3jw_-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BJG-785nGm1Cdp-m3jw_-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Browser" vertex="1">
+          <mxGeometry height="60" width="120" x="168" y="430.5" as="geometry" />
+        </mxCell>
+        <mxCell id="BJG-785nGm1Cdp-m3jw_-5" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="DB" vertex="1">
+          <mxGeometry height="80" width="60" x="579" y="420.5" as="geometry" />
+        </mxCell>
+        <mxCell id="BJG-785nGm1Cdp-m3jw_-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Backend" vertex="1">
+          <mxGeometry height="60" width="120" x="354" y="430.5" as="geometry" />
+        </mxCell>
+        <mxCell id="BJG-785nGm1Cdp-m3jw_-7" edge="1" parent="1" source="BJG-785nGm1Cdp-m3jw_-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="BJG-785nGm1Cdp-m3jw_-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
