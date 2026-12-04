@@ -30,7 +30,7 @@ public class Password
 
     private void _validateAgainstCommonlyUsedPasswords(string password, CommonPasswordChecker commonPasswordChecker)
     {
-        if (commonPasswordChecker.IsCommonPassword(password))
+        if (commonPasswordChecker.validate(password))
         {
             throw new ArgumentException("Password is a commonly used password");
         }

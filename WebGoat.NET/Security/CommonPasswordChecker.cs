@@ -30,10 +30,16 @@ public sealed class CommonPasswordChecker
         _commonPasswords = new HashSet<string>(passwords, StringComparer.Ordinal);
     }
 
-    public bool IsCommonPassword(string password)
+    public string validate(string password)
     {
         ArgumentNullException.ThrowIfNull(password);
 
-        return _commonPasswords.Contains(password);
+        if (_commonPasswords.Contains(password))
+        {
+            return password;
+        } else
+        {
+            throw new ArgumentException("Password cannot be used as it is a commonly used password.");
+        }
     }
 }

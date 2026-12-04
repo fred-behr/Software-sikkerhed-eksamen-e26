@@ -100,14 +100,12 @@ namespace WebGoatCore.Controllers
 
             try
             {
-                Password password = new Password(model.Password, _commonPasswordChecker);
-
                 var user = new IdentityUser(model.Username)
                 {
                     Email = model.Email
                 };
 
-                var result = await _userManager.CreateAsync(user, password.GetPassword());
+                var result = await _userManager.CreateAsync(user, _commonPasswordChecker.validate(model.ConsumePassword()));
 
                 if (result.Succeeded)
                 {
@@ -211,15 +209,13 @@ namespace WebGoatCore.Controllers
 
             try
             {
-                Password password = new Password(model.NewPassword, _commonPasswordChecker);
-
                 var user = await _userManager.GetUserAsync(User);
                 if (user == null) return Challenge();
 
                 var result = await _userManager.ChangePasswordAsync(
                     user,
-                    model.OldPassword,
-                    password.GetPassword()
+                    model.ConsumeOldPassword(),
+                    _commonPasswordChecker.validate(model.ConsumeNewPassword())
                 );
 
                 if (result.Succeeded) return View("ChangePasswordSuccess");
@@ -231,10 +227,7 @@ namespace WebGoatCore.Controllers
             }
             catch (ArgumentException ex)
             {
-                ModelState.AddModelError(
-                    nameof(model.NewPassword),
-                    ex.Message
-                );
+                ModelState.AddModelError(nameof(model.NewPassword), ex.Message);
             }
 
             return View(model);

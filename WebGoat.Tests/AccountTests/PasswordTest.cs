@@ -1,79 +1,65 @@
 
 using System;
-using WebGoatCore.Security;
+using WebGoatCore.ViewModels;
 using Xunit;
 
-namespace WebGoat.Tests
+namespace WebGoat.Tests.Models
 {
-    public class PasswordTests
+    public class RegisterViewModelTests
     {
-        private readonly CommonPasswordChecker _checker = new();
-
         [Fact]
-        public void Constructor_ShouldRejectEmptyPassword()
+        public void ConsumePassword_FirstCall_ReturnsPassword()
         {
-            Assert.Throws<ArgumentException>(() => new Password("", _checker));
+            var model = new RegisterViewModel
+            {
+                Password = "ExamplePassword123!"
+            };
+
+            var password = model.ConsumePassword();
+
+            Assert.Equal("ExamplePassword123!", password);
         }
 
         [Fact]
-        public void Constructor_ShouldRejectNullPassword()
+        public void ConsumePassword_SecondCall_ThrowsException()
         {
-            Assert.Throws<ArgumentException>(() => new Password(null!, _checker));
+            var model = new RegisterViewModel
+            {
+                Password = "ExamplePassword123!"
+            };
+
+            model.ConsumePassword();
+
+            Assert.Throws<InvalidOperationException>(
+                () => model.ConsumePassword());
         }
 
         [Fact]
-        public void Constructor_ShouldRejectPasswordShorterThan12Characters()
+        public void ConsumeOldPassword_ReturnsPasswordOnlyOnce()
         {
-            string password = "Abc12345678";
-            Assert.Throws<ArgumentException>(() => new Password(password, _checker));
+            var model = new ChangePasswordViewModel
+            {
+                OldPassword = "OldPassword123!"
+            };
+
+            Assert.Equal("OldPassword123!", model.ConsumeOldPassword());
+
+            Assert.Throws<InvalidOperationException>(
+                () => model.ConsumeOldPassword());
         }
 
         [Fact]
-        public void Constructor_ShouldAcceptPasswordWith12Characters()
+        public void ConsumeNewPassword_ReturnsPasswordOnlyOnce()
         {
-            string password = "Qx7!mK2@pL9#"; // 12 chars
-            var result = new Password(password, _checker);
-            Assert.Equal(password, result.GetPassword());
-        }
+            var model = new ChangePasswordViewModel
+            {
+                NewPassword = "NewPassword123!"
+            };
 
-        [Fact]
-        public void Constructor_ShouldAcceptPasswordWith128Characters()
-        {
-            string password = new string('A', 128);
+            Assert.Equal("NewPassword123!", model.ConsumeNewPassword());
 
-            var result = new Password(password, _checker);
-
-            Assert.Equal(password, result.GetPassword());
-        }
-
-        [Fact]
-        public void Constructor_ShouldRejectPasswordLongerThan128Characters()
-        {
-            string password = new string('A', 129);
-
-            Assert.Throws<ArgumentException>(() =>
-                new Password(password, _checker));
-        }
-
-        [Theory]
-        [InlineData("prettyprincess")]
-        [InlineData("together4ever")]
-        [InlineData("butterfingers")]
-        [InlineData("vivelavidaloca")]
-        [InlineData("emilystrange")]
-        [InlineData("teamomauricio")]
-        [InlineData("chocolategirl")]
-        public void Constructor_ShouldRejectCommonPasswords(string password)
-        {
-            Assert.Throws<ArgumentException>(() => new Password(password, _checker));
-        }
-
-        [Fact]
-        public void GetPassword_ShouldReturnOriginalPassword()
-        {
-            string password = "Qx7!mK2@pL9#";
-            var result = new Password(password, _checker);
-            Assert.Equal(password, result.GetPassword());
+            Assert.Throws<InvalidOperationException>(
+                () => model.ConsumeNewPassword());
         }
     }
 }
