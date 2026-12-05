@@ -34,7 +34,7 @@ public sealed class CommonPasswordChecker
     {
         ArgumentNullException.ThrowIfNull(password);
 
-        if (_commonPasswords.Contains(password))
+        if (!_commonPasswords.Contains(password))
         {
             return password;
         } else
