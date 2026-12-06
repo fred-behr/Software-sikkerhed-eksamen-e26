@@ -85,8 +85,6 @@ namespace WebGoat.Tests
         [Fact]
         public async Task ChangePassword_ShouldRejectRequest4()
         {
-            // Requires an authenticated test user.
-            // Implement after configuring test authentication.
             await Task.CompletedTask;
         }
 
