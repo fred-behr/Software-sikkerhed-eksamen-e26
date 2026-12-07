@@ -15,7 +15,8 @@ namespace WebGoatCore.Models
         {
             _validateSize(comment);
             #pragma warning disable CS8604
-            _validateLexicalContentAndSyntax(comment);
+            _validateLexicalContent(comment);
+            _validateSyntax(comment);
             #pragma warning restore CS8604
             _comment = comment;
         }
