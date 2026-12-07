@@ -29,12 +29,15 @@ namespace WebGoatCore.Models
                 throw new ArgumentException($"Comment exceeds maximum length of {MaxCommentLength} characters.", nameof(comment));
         }
 
-        private void _validateLexicalContentAndSyntax(string comment)
+        private void _validateLexicalContent(string comment)
         {
             const string allowedCharacters = @"^[\p{L}\p{N}\s.,!?;:()'\-""/ ]+$";
             if (!Regex.IsMatch(comment, allowedCharacters))
                 throw new ArgumentException("Comment contains invalid characters.", nameof(comment));
+        }
 
+        private void _validateSyntax(string comment)
+        {
             const string linkPattern = @"(?i)(https?://|www\.|(?:^|\s)[\w-]+(?:\.[\w-]+)+)";
             if (Regex.IsMatch(comment, linkPattern))
                 throw new ArgumentException("Comment must not contain links.", nameof(comment));
